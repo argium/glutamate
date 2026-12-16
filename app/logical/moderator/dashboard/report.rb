@@ -3,6 +3,9 @@
 module Moderator
   module Dashboard
     class Report
+      UserCount = Data.define(:user, :count)
+      CommentCount = Data.define(:comment, :count)
+
       attr_reader :min_date, :max_level
 
       def initialize(min_date, max_level)
@@ -11,48 +14,72 @@ module Moderator
       end
 
       def artists
-        ApplicationRecord.without_timeout do
-          Queries::Artist.all(min_date, max_level)
-        end
+        top_user_counts(ArtistVersion, :updater)
       end
 
       def comments
         ApplicationRecord.without_timeout do
-          Queries::Comment.all(min_date, max_level)
+          CommentVote.joins(comment: :creator)
+                     .where(comments: { score: ...0 })
+                     .where("comment_votes.created_at > ?", min_date)
+                     .where(users: { level: ..max_level })
+                     .group(:comment)
+                     .having("count(*) >= 3")
+                     .order(Arel.sql("count(*) desc"))
+                     .limit(10)
+                     .count
+                     .map { |comment, count| CommentCount.new(comment, count) }
         end
       end
 
       def mod_actions
         ApplicationRecord.without_timeout do
-          Queries::ModAction.all
+          ModActionDecorator.decorate_collection(
+            ModAction.includes(:creator).order(id: :desc).limit(10),
+          )
         end
       end
 
       def notes
-        ApplicationRecord.without_timeout do
-          Queries::Note.all(min_date, max_level)
-        end
+        top_user_counts(NoteVersion, :updater)
       end
 
       def tags
-        Queries::Tag.all(min_date, max_level)
+        PostVersion.where("updated_at > ?", min_date)
+                   .group(:updater)
+                   .count
+                   .filter_map { |user, count| UserCount.new(user, count) if user.level <= max_level }
+                   .sort_by(&:count)
+                   .reverse
+                   .take(10)
       end
 
       def posts
-        ApplicationRecord.without_timeout do
-          Queries::Upload.all(min_date, max_level)
-        end
+        top_user_counts(Post, :uploader)
       end
 
       def user_feedbacks
         ApplicationRecord.without_timeout do
-          Queries::UserFeedback.all
+          UserFeedback.includes(:user).order(id: :desc).limit(10)
         end
       end
 
       def wiki_pages
+        top_user_counts(WikiPageVersion, :updater)
+      end
+
+      private
+
+      def top_user_counts(model, association)
         ApplicationRecord.without_timeout do
-          Queries::WikiPage.all(min_date, max_level)
+          model.joins(association)
+               .where("#{model.table_name}.created_at > ?", min_date)
+               .where(users: { level: ..max_level })
+               .group(association)
+               .order(Arel.sql("count(*) desc"))
+               .limit(10)
+               .count
+               .map { |user, count| UserCount.new(user, count) }
         end
       end
     end

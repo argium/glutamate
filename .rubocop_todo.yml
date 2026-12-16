@@ -27,7 +27,6 @@ Layout/CaseIndentation:
 # Configuration parameters: IndentationWidth.
 Layout/ClosingParenthesisIndentation:
   Exclude:
-    - 'app/logical/moderator/dashboard/queries/mod_action.rb'
     - 'app/logical/pbkdf2.rb'
     - 'app/models/post_set_maintainer.rb'
     - 'app/models/tag_alias.rb'
@@ -143,7 +142,6 @@ Layout/ExtraSpacing:
 # SupportedStyles: consistent, consistent_relative_to_receiver, special_for_inner_method_call, special_for_inner_method_call_in_parentheses
 Layout/FirstArgumentIndentation:
   Exclude:
-    - 'app/logical/moderator/dashboard/queries/mod_action.rb'
     - 'app/logical/pbkdf2.rb'
     - 'app/models/post_set_maintainer.rb'
     - 'app/models/tag_alias.rb'
@@ -206,11 +204,6 @@ Layout/LeadingCommentSpace:
 # SupportedStyles: aligned, indented, indented_relative_to_receiver
 Layout/MultilineMethodCallIndentation:
   Exclude:
-    - 'app/logical/moderator/dashboard/queries/artist.rb'
-    - 'app/logical/moderator/dashboard/queries/comment.rb'
-    - 'app/logical/moderator/dashboard/queries/note.rb'
-    - 'app/logical/moderator/dashboard/queries/upload.rb'
-    - 'app/logical/moderator/dashboard/queries/wiki_page.rb'
     - 'app/models/forum_topic.rb'
 
 # Offense count: 4
@@ -513,16 +506,6 @@ Lint/SafeNavigationChain:
 Lint/SharedMutableDefault:
   Exclude:
     - 'app/logical/elastic_post_query_builder.rb'
-
-# Offense count: 6
-Lint/StructNewOverride:
-  Exclude:
-    - 'app/logical/moderator/dashboard/queries/artist.rb'
-    - 'app/logical/moderator/dashboard/queries/comment.rb'
-    - 'app/logical/moderator/dashboard/queries/note.rb'
-    - 'app/logical/moderator/dashboard/queries/tag.rb'
-    - 'app/logical/moderator/dashboard/queries/upload.rb'
-    - 'app/logical/moderator/dashboard/queries/wiki_page.rb'
 
 # Offense count: 2
 # Configuration parameters: AllowComments, AllowNil.
@@ -919,8 +902,6 @@ Rails/OrderArguments:
     - 'app/controllers/news_updates_controller.rb'
     - 'app/controllers/post_report_reasons_controller.rb'
     - 'app/logical/admin_dashboard.rb'
-    - 'app/logical/moderator/dashboard/queries/mod_action.rb'
-    - 'app/logical/moderator/dashboard/queries/user_feedback.rb'
     - 'app/logical/post_sets/popular.rb'
     - 'app/logical/post_sets/post_relationship.rb'
     - 'app/logical/related_tag_calculator.rb'
@@ -1174,11 +1155,6 @@ Rails/WhereRange:
     - 'app/jobs/daily_prune_job.rb'
     - 'app/logical/discord_report/janitor_stats.rb'
     - 'app/logical/discord_report/moderator_stats.rb'
-    - 'app/logical/moderator/dashboard/queries/artist.rb'
-    - 'app/logical/moderator/dashboard/queries/comment.rb'
-    - 'app/logical/moderator/dashboard/queries/note.rb'
-    - 'app/logical/moderator/dashboard/queries/upload.rb'
-    - 'app/logical/moderator/dashboard/queries/wiki_page.rb'
     - 'app/logical/stats_updater.rb'
     - 'app/models/api_key.rb'
     - 'app/models/avoid_posting_version.rb'
@@ -1966,17 +1942,6 @@ Style/StringLiteralsInInterpolation:
     - 'app/logical/bulk_update_request_importer.rb'
     - 'app/models/post.rb'
 
-# Offense count: 6
-# This cop supports unsafe autocorrection (--autocorrect-all).
-Style/StructInheritance:
-  Exclude:
-    - 'app/logical/moderator/dashboard/queries/artist.rb'
-    - 'app/logical/moderator/dashboard/queries/comment.rb'
-    - 'app/logical/moderator/dashboard/queries/note.rb'
-    - 'app/logical/moderator/dashboard/queries/tag.rb'
-    - 'app/logical/moderator/dashboard/queries/upload.rb'
-    - 'app/logical/moderator/dashboard/queries/wiki_page.rb'
-
 # Offense count: 4
 # This cop supports safe autocorrection (--autocorrect).
 Style/SuperArguments:
@@ -2022,7 +1987,6 @@ Style/TallyMethod:
 # SupportedStylesForMultiline: comma, consistent_comma, diff_comma, no_comma
 Style/TrailingCommaInArguments:
   Exclude:
-    - 'app/logical/moderator/dashboard/queries/mod_action.rb'
     - 'app/logical/pbkdf2.rb'
     - 'app/logical/tag_relationship_request.rb'
     - 'app/models/artist.rb'
